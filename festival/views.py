@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from .models import Palco
+from .models import Dia, Palco, Concerto
 
 
 def index_view(request):
@@ -7,7 +7,7 @@ def index_view(request):
 
 
 def dias_view(request):
-    dias = Dia.objects.all() 
+    dias = Dia.objects.all().order_by('data')
 
     context = {'dias': dias}
 
@@ -16,8 +16,12 @@ def dias_view(request):
 
 
 def concerto_view(request, id):
-    concerto = 
-
+    concerto = Concerto.objects.get(id=id)
     context = {'concerto': concerto}
-
     return render(request, 'festival/concerto.html', context)
+
+
+def palcos_view(request):
+    palcos = Palco.objects.all()
+    context = {'palcos': palcos}
+    return render(request, 'festival/palcos.html', context)
